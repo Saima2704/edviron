@@ -1,10 +1,10 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { TransactionTable } from "../components/TransactionTable"
-import { TransactionFilters } from "../components/TransactionFilters"
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
-import { Badge } from "../components/ui/badge"
+import { TransactionTable } from "@/components/TransactionTable"
+import { TransactionFilters } from "@/components/TransactionFilters"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { TrendingUp, TrendingDown, DollarSign, Users } from "lucide-react"
 
 export function Dashboard() {

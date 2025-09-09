@@ -1,8 +1,14 @@
 "use client"
-import { Button } from "./ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu"
+
+import { Button } from "@/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Moon, Sun, Monitor } from "lucide-react"
-import { useTheme } from "../contexts/ThemeContext"
+import { useTheme } from "@/contexts/ThemeContext"
 
 export function ModeToggle() {
   const { setTheme } = useTheme()

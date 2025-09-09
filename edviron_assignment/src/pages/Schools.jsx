@@ -1,10 +1,10 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select"
-import { TransactionTable } from "../components/TransactionTable"
-import { Badge } from "../components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { TransactionTable } from "@/components/TransactionTable"
+import { Badge } from "@/components/ui/badge"
 import { TrendingUp, DollarSign, Users, Percent } from "lucide-react"
 
 export function Schools() {

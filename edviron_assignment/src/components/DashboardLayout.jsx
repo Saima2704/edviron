@@ -2,12 +2,18 @@
 
 import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { Button } from "./ui/button"
+import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { ModeToggle } from "./ModeToggle"
-import { LayoutDashboard, School, Search, Menu, X } from "lucide-react"
+import { LayoutDashboard, School, Search, Menu } from "lucide-react"
 
 export function DashboardLayout({ children }) {
-  const [sidebarOpen, setSidebarOpen] = useState(false)
   const location = useLocation()
 
   const navigation = [
@@ -22,62 +28,85 @@ export function DashboardLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Mobile sidebar backdrop */}
-      {sidebarOpen && (
-        <div className="fixed inset-0 z-40 bg-black bg-opacity-50 lg:hidden" onClick={() => setSidebarOpen(false)} />
-      )}
-
-      {/* Sidebar */}
-      <div
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-card border-r transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="flex items-center justify-between h-16 px-6 border-b">
-          <h1 className="text-xl font-bold">Transaction Hub</h1>
-          <Button variant="ghost" size="sm" className="lg:hidden" onClick={() => setSidebarOpen(false)}>
-            <X className="h-4 w-4" />
-          </Button>
-        </div>
-
-        <nav className="mt-6 px-3">
-          <div className="space-y-1">
-            {navigation.map((item) => {
-              const Icon = item.icon
-              return (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={`flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                    isActive(item.href)
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                  }`}
-                  onClick={() => setSidebarOpen(false)}
-                >
-                  <Icon className="mr-3 h-4 w-4" />
-                  {item.name}
-                </Link>
-              )
-            })}
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
+        <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r bg-card px-6">
+          <div className="flex h-16 items-center">
+            <h1 className="text-xl font-bold">Transaction Hub</h1>
           </div>
-        </nav>
+          <nav className="flex flex-1 flex-col">
+            <ul role="list" className="flex flex-1 flex-col gap-y-7">
+              <li>
+                <ul role="list" className="-mx-2 space-y-1">
+                  {navigation.map((item) => {
+                    const Icon = item.icon
+                    return (
+                      <li key={item.name}>
+                        <Link
+                          to={item.href}
+                          className={`flex items-center gap-x-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+                            isActive(item.href)
+                              ? "bg-primary text-primary-foreground"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                          {item.name}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
 
-      {/* Main content */}
-      <div className="lg:pl-64">
-        {/* Top header */}
-        <header className="bg-card border-b h-16 flex items-center justify-between px-6">
-          <Button variant="ghost" size="sm" className="lg:hidden" onClick={() => setSidebarOpen(true)}>
+      {/* Mobile Sidebar */}
+      <Sheet>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="sm" className="lg:hidden">
             <Menu className="h-4 w-4" />
           </Button>
+        </SheetTrigger>
+        <SheetContent side="left" className="w-72 p-0">
+          <SheetHeader className="p-6 border-b">
+            <SheetTitle>Transaction Hub</SheetTitle>
+          </SheetHeader>
+          <nav className="flex flex-1 flex-col p-6">
+            <ul role="list" className="-mx-2 space-y-1">
+              {navigation.map((item) => {
+                const Icon = item.icon
+                return (
+                  <li key={item.name}>
+                    <Link
+                      to={item.href}
+                      className={`flex items-center gap-x-3 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
+                        isActive(item.href)
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {item.name}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        </SheetContent>
+      </Sheet>
 
-          <div className="flex items-center gap-4 ml-auto">
+      {/* Main Content */}
+      <div className="lg:pl-72">
+        <div className="sticky top-0 z-40 flex h-16 items-center gap-x-4 border-b bg-card px-4 sm:gap-x-6 sm:px-6 lg:px-8">
+          <div className="flex flex-1 items-center justify-end gap-x-4">
             <ModeToggle />
           </div>
-        </header>
+        </div>
 
-        {/* Page content */}
         <main className="p-6">{children}</main>
       </div>
     </div>
