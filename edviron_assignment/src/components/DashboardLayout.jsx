@@ -1,6 +1,4 @@
 "use client"
-
-import { useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import {
@@ -12,6 +10,7 @@ import {
 } from "@/components/ui/sheet"
 import { ModeToggle } from "./ModeToggle"
 import { LayoutDashboard, School, Search, Menu } from "lucide-react"
+import "../App.css"
 
 export function DashboardLayout({ children }) {
   const location = useLocation()

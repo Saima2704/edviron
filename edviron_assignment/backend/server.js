@@ -7,6 +7,10 @@ import orderRoutes from './src/routes/orderRoutes.js';
 import authMiddleware from './src/middleware/authMiddleware.js';
 import swaggerUi from "swagger-ui-express";
 import swaggerDocument from "./swagger.json" with { type: "json" };
+import transactionRoutes from "./src/routes/transactionRoutes.js";
+
+
+
 
 dotenv.config();
 
@@ -20,6 +24,7 @@ app.use(express.json());
 // Swagger Documentation
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
+
 // Connect to MongoDB
 try {
   await connectDB(process.env.MONGO_URI);
@@ -32,6 +37,7 @@ try {
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/orders', orderRoutes);
+app.use("/api/transactions", transactionRoutes);
 
 // Protected route example
 app.get('/api/protected', authMiddleware, (req, res) => {

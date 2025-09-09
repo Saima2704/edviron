@@ -6,6 +6,7 @@ import { TransactionFilters } from "@/components/TransactionFilters"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { TrendingUp, TrendingDown, DollarSign, Users } from "lucide-react"
+import { set } from "mongoose"
 
 export function Dashboard() {
   const [transactions, setTransactions] = useState([])
@@ -40,7 +41,7 @@ export function Dashboard() {
       if (filters.dateFrom) queryParams.append("dateFrom", filters.dateFrom.toISOString())
       if (filters.dateTo) queryParams.append("dateTo", filters.dateTo.toISOString())
 
-      const response = await fetch(`/api/transactions?${queryParams}`)
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/transactions?${queryParams}`)
       const data = await response.json()
 
       setTransactions(data.transactions)
@@ -62,6 +63,7 @@ export function Dashboard() {
     } finally {
       setLoading(false)
     }
+    
   }
 
   const handleFiltersChange = (newFilters) => {
@@ -98,11 +100,11 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.successfulTransactions}</div>
-            <p className="text-xs text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               <Badge variant="secondary" className="text-green-600">
                 {stats.successRate}% success rate
               </Badge>
-            </p>
+            </span>
           </CardContent>
         </Card>
 
@@ -127,11 +129,11 @@ export function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.totalTransactions - stats.successfulTransactions}</div>
-            <p className="text-xs text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               <Badge variant="destructive" className="text-xs">
                 {(100 - stats.successRate).toFixed(1)}% failure rate
               </Badge>
-            </p>
+            </span>
           </CardContent>
         </Card>
       </div>
