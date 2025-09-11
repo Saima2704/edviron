@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Search, Copy, CheckCircle, Clock, XCircle } from "lucide-react"
+import { DashboardLayout } from "@/components/DashboardLayout"
 
-export function StatusCheck() {
+function StatusCheck() {
   const [orderId, setOrderId] = useState("")
   const [transactionData, setTransactionData] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -66,6 +67,7 @@ export function StatusCheck() {
   }
 
   return (
+    <DashboardLayout>
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Transaction Status Check</h1>
@@ -175,5 +177,8 @@ export function StatusCheck() {
         </div>
       )}
     </div>
+    </DashboardLayout>
   )
 }
+
+export default StatusCheck

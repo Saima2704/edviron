@@ -6,6 +6,7 @@ import { TransactionFilters } from "@/components/TransactionFilters"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { TrendingUp, TrendingDown, DollarSign, Users } from "lucide-react"
+import { DashboardLayout } from "@/components/DashboardLayout"
 
 export function Dashboard() {
   const [transactions, setTransactions] = useState([])
@@ -24,7 +25,7 @@ export function Dashboard() {
     totalAmount: 0,
     successRate: 0,
     pendingOrders: 0,
-    completedOrders: 0
+    completedOrders: 0,
   })
 
   useEffect(() => {
@@ -43,13 +44,13 @@ export function Dashboard() {
       if (filters.dateTo) queryParams.append("endDate", filters.dateTo.toISOString())
 
       const url = `${import.meta.env.VITE_API_BASE_URL}/api/transactions?${queryParams}`
-      
+
       const response = await fetch(url, {
-        method: 'GET',
+        method: "GET",
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${localStorage.getItem('token')}`
-        }
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
       })
 
       if (!response.ok) {
@@ -57,40 +58,61 @@ export function Dashboard() {
       }
 
       const data = await response.json()
-      
-      // Transform MongoDB data to match our frontend structure
-      const transformedTransactions = data.transactions.map(transaction => ({
+
+      // ✅ Your API returns { page, limit, count, data: [] }
+      const transactionsArray = data.data || []
+
+      // Transform API response to frontend structure
+      const transformedTransactions = transactionsArray.map(transaction => ({
         id: transaction._id,
-        transactionId: transaction.transactionId || transaction._id,
-        studentName: transaction.studentName,
-        className: transaction.class,
-        instituteName: transaction.instituteName,
-        transactionAmount: transaction.amount,
-        status: transaction.status,
-        paymentDate: new Date(transaction.createdAt).toLocaleDateString(),
-        paymentMethod: transaction.paymentMethod,
-        orderStatus: transaction.orderStatus || 'Pending',
-        orderId: transaction.orderId
+        transactionId: transaction._id,
+        studentName: transaction.student_info?.name,
+        studentId: transaction.student_info?.student_id,
+        email: transaction.student_info?.email,
+        className: transaction.class || "-",
+        instituteName: transaction.instituteName || transaction.school_id,
+        orderId: transaction.custom_order_id || transaction._id,
+        orderAmount: transaction.status?.order_amount || 0,
+        transactionAmount: transaction.status?.transaction_amount || 0,
+        paymentMethod: transaction.status?.payment_mode || "N/A",
+        status: transaction.status?.status || "Pending",
+        paymentDate: transaction.createdAt
+          ? new Date(transaction.createdAt).toLocaleDateString()
+          : "-",
+        orderStatus: transaction.orderStatus || "Pending",
       }))
 
       setTransactions(transformedTransactions)
 
-      // Calculate stats from MongoDB data
-      const successfulTransactions = transformedTransactions.filter(t => t.status.toLowerCase() === "success").length
-      const totalAmount = transformedTransactions.reduce((sum, t) => sum + (Number(t.transactionAmount) || 0), 0)
-      const successRate = data.totalCount > 0 ? ((successfulTransactions / data.totalCount) * 100).toFixed(1) : '0'
-      const pendingOrders = transformedTransactions.filter(t => t.orderStatus.toLowerCase() === "pending").length
-      const completedOrders = transformedTransactions.filter(t => t.orderStatus.toLowerCase() === "completed").length
+      // Stats
+    const successfulTransactions = transformedTransactions.filter(
+  (t) => String(t.status).toLowerCase() === "success"
+).length
+      const totalAmount = transformedTransactions.reduce(
+        (sum, t) => sum + (Number(t.transactionAmount) || 0),
+        0
+      )
+
+      const successRate =
+        data.count > 0
+          ? ((successfulTransactions / data.count) * 100).toFixed(1)
+          : "0"
+
+      const pendingOrders = transformedTransactions.filter(
+        (t) => t.orderStatus?.toLowerCase() === "pending"
+      ).length
+      const completedOrders = transformedTransactions.filter(
+        (t) => t.orderStatus?.toLowerCase() === "completed"
+      ).length
 
       setStats({
-        totalTransactions: data.totalCount || transformedTransactions.length,
+        totalTransactions: data.count || transformedTransactions.length,
         successfulTransactions,
         totalAmount,
         successRate: Number(successRate),
         pendingOrders,
-        completedOrders
+        completedOrders,
       })
-
     } catch (error) {
       console.error("Error fetching transactions from MongoDB:", error)
       setTransactions([])
@@ -100,7 +122,7 @@ export function Dashboard() {
         totalAmount: 0,
         successRate: 0,
         pendingOrders: 0,
-        completedOrders: 0
+        completedOrders: 0,
       })
     } finally {
       setLoading(false)
@@ -112,10 +134,13 @@ export function Dashboard() {
   }
 
   return (
+    <DashboardLayout>
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Transaction Dashboard</h1>
-        <p className="text-muted-foreground">Monitor and manage all school transactions in one place</p>
+        <p className="text-muted-foreground">
+          Monitor and manage all school transactions in one place
+        </p>
       </div>
 
       {/* Stats Cards */}
@@ -209,5 +234,6 @@ export function Dashboard() {
         />
       )}
     </div>
+    </DashboardLayout>
   )
 }

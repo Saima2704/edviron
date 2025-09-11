@@ -5,8 +5,8 @@ import { DashboardLayout } from "./components/DashboardLayout";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import  LoginForm from "./components/auth/LoginForm" // Changed to named import
 import { Dashboard } from "./pages/Dashboard";
-import { Schools } from "./pages/Schools";
-import { StatusCheck } from "./pages/StatusCheck";
+import  Schools  from "./pages/Schools";
+import  StatusCheck  from "./pages/StatusCheck";
 import SignUpPage from "./components/auth/SignUp" // Corrected import to match export
 import "./App.css";
 
@@ -50,7 +50,9 @@ function App() {
 
               />
               {/* Dashboards */}
-        <Route path="/admin/dashboard" element={<Dashboard />} />
+        <Route path="/admin/dashboard" element={<Dashboard/>} />
+        <Route path='/admin/schools' element={<Schools/>} />
+        <Route path='/admin/status-check' element={<StatusCheck/>} />
         <Route path="/trustee/dashboard" element={<Dashboard />} />
         <Route path="/student/dashboard" element={<Dashboard />} />
               <Route

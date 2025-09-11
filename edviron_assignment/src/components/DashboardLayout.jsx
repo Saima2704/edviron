@@ -16,9 +16,9 @@ export function DashboardLayout({ children }) {
   const location = useLocation()
 
   const navigation = [
-    { name: "Dashboard", href: "/", icon: LayoutDashboard },
-    { name: "Schools", href: "/schools", icon: School },
-    { name: "Status Check", href: "/status-check", icon: Search },
+    { name: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
+    { name: "Schools", href: "/admin/schools", icon: School },
+    { name: "Status Check", href: "/admin/status-check", icon: Search },
   ]
 
   const isActive = (href) => {

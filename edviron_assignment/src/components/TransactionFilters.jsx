@@ -37,20 +37,28 @@ export function TransactionFilters({
     "DAV Public School",
     "Navodaya Vidyalaya"
   ]
-
-  useEffect(() => {
-    const timeoutId = setTimeout(() => {
-      onFiltersChange({
+useEffect(() => {
+  const timeoutId = setTimeout(() => {
+    onFiltersChange((prev) => {
+      const current = {
         searchTerm: localSearchTerm,
         statusFilter: localStatusFilter,
         instituteFilter: localInstituteFilter,
         dateFrom: localDateFrom,
         dateTo: localDateTo
-      })
-    }, 300)
+      }
 
-    return () => clearTimeout(timeoutId)
-  }, [localSearchTerm, localStatusFilter, localInstituteFilter, localDateFrom, localDateTo, onFiltersChange])
+      // Only call if filters actually changed
+      if (JSON.stringify(prev) !== JSON.stringify(current)) {
+        return current
+      }
+      return prev
+    })
+  }, 300)
+
+  return () => clearTimeout(timeoutId)
+}, [localSearchTerm, localStatusFilter, localInstituteFilter, localDateFrom, localDateTo, onFiltersChange])
+
 
   const handleStatusToggle = (status) => {
     setLocalStatusFilter(prev => 
@@ -126,6 +134,7 @@ export function TransactionFilters({
                       <input
                         type="checkbox"
                         id={`status-${status}`}
+                        name="statusFilter" 
                         checked={localStatusFilter.includes(status)}
                         onChange={() => handleStatusToggle(status)}
                         className="rounded"
@@ -152,6 +161,7 @@ export function TransactionFilters({
                       <input
                         type="checkbox"
                         id={`institute-${institute}`}
+                        name="instituteFilter"
                         checked={localInstituteFilter.includes(institute)}
                         onChange={() => handleInstituteToggle(institute)}
                         className="rounded"

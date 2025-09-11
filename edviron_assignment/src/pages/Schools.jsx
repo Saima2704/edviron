@@ -6,8 +6,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { TransactionTable } from "@/components/TransactionTable"
 import { Badge } from "@/components/ui/badge"
 import { TrendingUp, DollarSign, Users, Percent } from "lucide-react"
+import { DashboardLayout } from "@/components/DashboardLayout"
 
-export function Schools() {
+ function Schools() {
   const [schools, setSchools] = useState([])
   const [selectedSchool, setSelectedSchool] = useState("")
   const [schoolData, setSchoolData] = useState(null)
@@ -47,6 +48,7 @@ export function Schools() {
   }
 
   return (
+    <DashboardLayout>
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">School Transactions</h1>
@@ -147,5 +149,8 @@ export function Schools() {
         </Card>
       )}
     </div>
+    </DashboardLayout>
   )
 }
+
+export default Schools
