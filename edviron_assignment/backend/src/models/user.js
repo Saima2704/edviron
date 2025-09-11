@@ -1,30 +1,19 @@
-// models/User.js
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    email: {
-      type: String,
-      required: [true, "Email is required"],
-      unique: true,
-      lowercase: true,
-      trim: true,
-      match: [/^\S+@\S+\.\S+$/, "Please enter a valid email"],
-    },
-    password: {
-      type: String,
-      required: [true, "Password is required"],
-      minlength: [6, "Password must be at least 6 characters long"],
-    },
+    firstName: { type: String, required: true },
+    lastName: { type: String, required: true },
+    email: { type: String, required: true, unique: true, lowercase: true },
+    organization: { type: String, required: true },
+    password: { type: String, required: true, select: false },
     role: {
       type: String,
-      enum: ["admin", "trustee", "student", "user"],
-      default: "user",
+      enum: ["admin", "trustee", "student"],
+      default: "student",
     },
   },
   { timestamps: true }
 );
-const User = mongoose.model("User", userSchema);
 
-
-export default User;
+export default mongoose.model("User", userSchema);

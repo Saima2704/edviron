@@ -171,6 +171,7 @@
           "404": {
             "description": "School not found"
           }
+          
         }
       }
     },
